@@ -28,7 +28,7 @@ import {
   CLOUD_MODEL,
   ON_DEVICE_MODEL_LABEL,
   isFirebaseConfigured,
-} from "./config.js?v=20261129b";
+} from "./config.js?v=20261129c";
 
 // Prompt budget. The on-device model has a small context window, so the
 // pasted text is capped; the receipt states when the cap applied.
@@ -179,7 +179,7 @@ async function runCheck() {
       mode: InferenceMode.PREFER_ON_DEVICE,
       inCloudParams: {
         model: CLOUD_MODEL,
-        generationConfig: { maxOutputTokens: 1024 },
+        generationConfig: { maxOutputTokens: 512 },
       },
       onDeviceParams: {
         createOptions: {

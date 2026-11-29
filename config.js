@@ -21,10 +21,11 @@ export const firebaseConfig = {
 // which cloud model a fallback used.
 // HISTORY: gemini-2.5-flash was retired for new users — the live smoke
 // test on 2026-11-29 got a 404 from the endpoint naming gemini-3.8-flash
-// as its replacement. (The SDK's built-in default fallback, when no model
-// is named, is gemini-3.5-flash-lite.) Change this one line to change the
-// cloud leg.
-export const CLOUD_MODEL = "gemini-3.8-flash";
+// as its replacement; gemini-3.8-flash then failed the same day with a
+// 503 deadline-expired after 179 s. The model below is the JS SDK's own
+// built-in hybrid fallback default — the fastest, lightest cloud leg.
+// Change this one line to change the cloud leg.
+export const CLOUD_MODEL = "gemini-3.5-flash-lite";
 
 // The on-device leg is Gemini Nano, served by Chrome's Prompt API through
 // the Firebase AI Logic SDK. There is no model name to set for it; this
