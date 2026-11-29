@@ -28,7 +28,7 @@ import {
   CLOUD_MODEL,
   ON_DEVICE_MODEL_LABEL,
   isFirebaseConfigured,
-} from "./config.js?v=20261129d";
+} from "./config.js?v=20261129e";
 
 // Prompt budget. The on-device model has a small context window, so the
 // pasted text is capped; the receipt states when the cap applied.
@@ -54,20 +54,19 @@ function initFirebase() {
   try {
     const app = initializeApp(firebaseConfig);
 
-    // TODO(parent): App Check. The AI Logic setup flow in the Firebase
-    // console turns App Check enforcement on, so an App Check provider
-    // must be in place before cloud calls succeed. While developing
-    // locally, the documented debug path is used: setting
-    // FIREBASE_APPCHECK_DEBUG_TOKEN to true makes the SDK use the debug
-    // provider in place of the one named below, and the debug token it
-    // prints to the console must be added in the console under
-    // App Check > Apps > Manage debug tokens. Before any public launch,
-    // replace the placeholder site key with a real reCAPTCHA Enterprise
-    // site key and remove the debug line.
-    self.FIREBASE_APPCHECK_DEBUG_TOKEN = "15fb5207-4d09-4add-a582-c4f89bcc2e97";
+    // App Check: the AI Logic setup flow in the Firebase console turns
+    // App Check enforcement on, so this provider must be in place before
+    // cloud calls succeed. The site key below is the reCAPTCHA Enterprise
+    // (Fraud Defense) key registered for this app in the Firebase console
+    // on 2026-11-29; its allowed domains are
+    // hybrid-sanity-check.firebaseapp.com and nrupala.github.io. A site
+    // key is a public identifier, not a secret. (During the smoke-test
+    // phase a registered debug token was used instead; it was removed
+    // for the public build, and the token was revoked in the console
+    // after judging setup.)
     initializeAppCheck(app, {
       provider: new ReCaptchaEnterpriseProvider(
-        "TODO_REPLACE_WITH_RECAPTCHA_ENTERPRISE_SITE_KEY"
+        "6LeckTguAAAAANPCcANUv6VpofjrkbGcb08uIdcU"
       ),
       isTokenAutoRefreshEnabled: true,
     });
