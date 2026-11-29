@@ -28,7 +28,7 @@ import {
   CLOUD_MODEL,
   ON_DEVICE_MODEL_LABEL,
   isFirebaseConfigured,
-} from "./config.js";
+} from "./config.js?v=20261129b";
 
 // Prompt budget. The on-device model has a small context window, so the
 // pasted text is capped; the receipt states when the cap applied.
