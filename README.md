@@ -32,9 +32,14 @@ All of it lives in `app.js`, on the button click:
 3. `model.generateContent(prompt)` makes the one call.
 4. The receipt reads the leg from the SDK response itself —
    `result.response.inferenceSource` (`ON_DEVICE` or `IN_CLOUD`, SDK
-   v12.5.0+) — never from a guess. A Chrome Prompt API availability probe
-   (`LanguageModel.availability()`) is shown too, labelled as a pre-flight
-   probe only.
+   v12.5.0+) — whenever the SDK reports it. (In the 2026-11-29 live test
+   the v13 SDK response carried no `inferenceSource`; in that case, when
+   Chrome's own availability probe reports the on-device model
+   unavailable and an answer returns, the receipt derives the cloud leg
+   from those two facts and labels it as derived, with a Leg evidence
+   row. Otherwise it says the leg is unknown.) A Chrome Prompt API
+   availability probe (`LanguageModel.availability()`) is shown too,
+   labelled as a pre-flight probe only.
 
 Honesty rules baked in:
 

@@ -52,9 +52,12 @@
       <tbody id="receiptBody"></tbody>
     </table>
     <p class="fineprint">
-      The “answered by” line is read from the Firebase AI Logic SDK’s own
-      response (<code>inferenceSource</code>), never guessed by this page.
-      If the SDK does not report it, the receipt says so.
+      The “answered by” line comes from the Firebase AI Logic SDK’s own
+      response (<code>inferenceSource</code>) whenever the SDK reports it.
+      When it does not, the receipt either derives the leg from Chrome’s
+      own availability probe — labelled as derived, with the evidence
+      shown — or says plainly that the leg is unknown. It is never
+      guessed.
     </p>
   </section>
 
@@ -67,6 +70,6 @@
     </p>
   </footer>
 </main>
-<script type="module" src="app.js?v=20261129c"></script>
+<script type="module" src="app.js?v=20261129d"></script>
 </body>
 </html>

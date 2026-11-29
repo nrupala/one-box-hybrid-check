@@ -28,7 +28,7 @@ import {
   CLOUD_MODEL,
   ON_DEVICE_MODEL_LABEL,
   isFirebaseConfigured,
-} from "./config.js?v=20261129c";
+} from "./config.js?v=20261129d";
 
 // Prompt budget. The on-device model has a small context window, so the
 // pasted text is capped; the receipt states when the cap applied.
@@ -228,7 +228,7 @@ async function runCheck() {
     const source = result.response.inferenceSource; // "ON_DEVICE" | "IN_CLOUD" | undefined
     const answer = result.response.text();
 
-    let legLine, modelLine, dataLine, tagLine;
+    let legLine, modelLine, dataLine, tagLine, derivedNote = null;
     if (source === "ON_DEVICE") {
       legLine = "On-device";
       modelLine = ON_DEVICE_MODEL_LABEL;
@@ -239,6 +239,16 @@ async function runCheck() {
       modelLine = CLOUD_MODEL + " (cloud, via Firebase AI Logic)";
       dataLine = "Your pasted text (" + sentText.length.toLocaleString("en-US") + " characters) went to the cloud model.";
       tagLine = "Answered by the cloud model — the on-device leg did not answer this time.";
+    } else if (probe.includes("reports: unavailable.")) {
+      // The SDK did not report inferenceSource, but the leg is still
+      // provable from the probe: Chrome itself said the on-device model
+      // is unavailable on this machine, and an answer came back — so the
+      // cloud leg answered. Labelled as derived, never as SDK-reported.
+      legLine = "Cloud (fallback) — derived from the probe, see Leg evidence";
+      modelLine = CLOUD_MODEL + " (cloud, via Firebase AI Logic)";
+      dataLine = "Your pasted text (" + sentText.length.toLocaleString("en-US") + " characters) went to the cloud model.";
+      tagLine = "Answered by the cloud model — the on-device model is unavailable on this machine.";
+      derivedNote = "The SDK response carried no inferenceSource. The probe above is Chrome's own report: on-device unavailable. An answer returned, so the cloud leg answered. This line is a derivation from those two facts, not an SDK report.";
     } else {
       legLine = "Not reported by this SDK version";
       modelLine = "Unknown — the SDK response carried no inferenceSource.";
@@ -255,6 +265,7 @@ async function runCheck() {
       ["Text used", textUsedLine],
       ["Data that left this device", dataLine],
     ];
+    if (derivedNote) rows.push(["Leg evidence", derivedNote]);
     if (initNote) rows.push(["On-device init note", initNote]);
     showReceipt(rows);
 
