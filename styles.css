@@ -1,0 +1,89 @@
+/* One-Box Hybrid Check — plain, readable, one column. */
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1a1a1a;
+  background: #fdfdfa;
+  margin: 0;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 46em;
+  margin: 2em auto;
+  padding: 0 1em 3em;
+}
+
+h1 { font-size: 1.8em; margin-bottom: 0.2em; }
+h2 { margin-top: 1.6em; border-bottom: 1px solid #ccc; padding-bottom: 0.2em; }
+
+.lede { font-size: 1.05em; }
+
+.banner {
+  border: 1px solid #b58900;
+  background: #fff8e1;
+  padding: 0.7em 1em;
+  border-radius: 4px;
+  margin: 1em 0;
+}
+
+label { display: block; margin-top: 1.2em; }
+
+textarea {
+  width: 100%;
+  margin-top: 0.4em;
+  padding: 0.7em;
+  font: inherit;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: #fff;
+}
+
+button {
+  display: inline-block;
+  margin-top: 1em;
+  background: #14532d;
+  color: #fff;
+  font: inherit;
+  font-size: 1.1em;
+  padding: 0.7em 1.4em;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.55; cursor: wait; }
+
+.status { min-height: 1.5em; color: #444; }
+
+.tag { font-weight: bold; }
+
+.result {
+  white-space: pre-wrap;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 0.8em 1em;
+}
+
+table.receipt {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+}
+
+table.receipt th,
+table.receipt td {
+  border: 1px solid #bbb;
+  padding: 0.45em 0.6em;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.receipt th { width: 13em; background: #f4f4ef; font-weight: bold; }
+
+.fineprint { color: #555; font-size: 0.9em; }
+
+footer { margin-top: 2.5em; border-top: 1px solid #ddd; padding-top: 0.5em; }

@@ -1,0 +1,40 @@
+// config.js — Firebase project config for this app.
+//
+// LIVE VALUES for the Firebase project "Hybrid Sanity Check"
+// (projectId: hybrid-sanity-check), created 2026-11-29 for the
+// #BuildHybridAI 2026 entry. A web app's Firebase config values are
+// public identifiers, not secret keys — they are meant to ship in
+// client code. Access is governed by Firebase App Check (enforced
+// for the AI Logic API on this project) and the project's quotas.
+
+export const firebaseConfig = {
+  apiKey: "AIzaSyAuKRU1nLv8MvojlQFRmnslmkexUs-tSlM",
+  authDomain: "hybrid-sanity-check.firebaseapp.com",
+  projectId: "hybrid-sanity-check",
+  storageBucket: "hybrid-sanity-check.firebasestorage.app",
+  messagingSenderId: "128873513558",
+  appId: "1:128873513558:web:698fcdec3b6ba67dbcf1f7",
+};
+
+// The cloud model the hybrid call falls back to when the on-device model
+// cannot answer. It is named here so the routing receipt can say exactly
+// which cloud model a fallback used.
+// VERIFY: with JS SDK v13, the built-in default fallback (when no model is
+// named) is gemini-3.5-flash-lite. Change this one line to change the
+// cloud leg.
+export const CLOUD_MODEL = "gemini-2.5-flash";
+
+// The on-device leg is Gemini Nano, served by Chrome's Prompt API through
+// the Firebase AI Logic SDK. There is no model name to set for it; this
+// label is what the receipt shows when the on-device leg answers.
+export const ON_DEVICE_MODEL_LABEL = "Gemini Nano (on-device, via Chrome Prompt API)";
+
+export function isFirebaseConfigured(cfg) {
+  return Boolean(
+    cfg &&
+      cfg.apiKey &&
+      !cfg.apiKey.startsWith("YOUR_") &&
+      cfg.projectId &&
+      !cfg.projectId.startsWith("YOUR_")
+  );
+}

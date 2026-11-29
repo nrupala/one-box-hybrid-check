@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Box Hybrid Check — Sanity Check, hybrid edition</title>
+<meta name="description" content="Paste an architecture description, press one button, and get a plain-language review from a hybrid AI call: on-device Gemini Nano first, cloud model as fallback — with a receipt that shows which leg answered.">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js",
+    "firebase/ai": "https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js",
+    "firebase/app-check": "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+  <h1>One-Box Hybrid Check</h1>
+  <p class="lede">
+    Paste a description of your software architecture. Press the button.
+    One hybrid AI call reviews it — the on-device model (Gemini Nano in
+    Chrome) answers first when it can, and a cloud model answers when it
+    cannot. The receipt under the result shows exactly which leg answered,
+    which model ran, and how long it took.
+  </p>
+
+  <div id="setupBanner" class="banner" hidden>
+    Setup is not finished: <code>config.js</code> still holds placeholder
+    values, so no Firebase call can be made yet. Drop in a real project
+    config (see <code>firebase-config.example.js</code>) and reload.
+    The button below will explain this again rather than fake a result.
+  </div>
+
+  <label for="archInput"><b>Your architecture, in your own words</b></label>
+  <textarea id="archInput" rows="12" placeholder="Example: Our API runs on two VMs behind a load balancer. Admins log in with a shared password. Secrets sit in a .env file on each box. We back up nightly but have never tested a restore…"></textarea>
+
+  <button id="runBtn" type="button">Run the hybrid check</button>
+  <p id="statusLine" class="status" role="status"></p>
+
+  <section id="resultSection" hidden>
+    <h2>Result</h2>
+    <p id="resultTag" class="tag"></p>
+    <p id="resultText" class="result"></p>
+  </section>
+
+  <section id="receiptSection" hidden>
+    <h2>Routing receipt</h2>
+    <table class="receipt">
+      <tbody id="receiptBody"></tbody>
+    </table>
+    <p class="fineprint">
+      The “answered by” line is read from the Firebase AI Logic SDK’s own
+      response (<code>inferenceSource</code>), never guessed by this page.
+      If the SDK does not report it, the receipt says so.
+    </p>
+  </section>
+
+  <footer>
+    <p class="fineprint">
+      Sanity Check, hybrid edition — a #BuildHybridAI 2026 entry by AIMLDS
+      (2351485 ALBERTA INC.). The on-device leg keeps your text on this
+      machine; the cloud leg, when it answers, receives the text you pasted.
+      Nothing is stored by this page.
+    </p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
