@@ -19,10 +19,12 @@ export const firebaseConfig = {
 // The cloud model the hybrid call falls back to when the on-device model
 // cannot answer. It is named here so the routing receipt can say exactly
 // which cloud model a fallback used.
-// VERIFY: with JS SDK v13, the built-in default fallback (when no model is
-// named) is gemini-3.5-flash-lite. Change this one line to change the
+// HISTORY: gemini-2.5-flash was retired for new users — the live smoke
+// test on 2026-11-29 got a 404 from the endpoint naming gemini-3.8-flash
+// as its replacement. (The SDK's built-in default fallback, when no model
+// is named, is gemini-3.5-flash-lite.) Change this one line to change the
 // cloud leg.
-export const CLOUD_MODEL = "gemini-2.5-flash";
+export const CLOUD_MODEL = "gemini-3.8-flash";
 
 // The on-device leg is Gemini Nano, served by Chrome's Prompt API through
 // the Firebase AI Logic SDK. There is no model name to set for it; this
