@@ -1,6 +1,11 @@
 // config.js — Firebase project config for this app.
 //
-// LIVE VALUES for the Firebase project "Hybrid Sanity Check"
+// TEMPLATE — the apiKey below is a placeholder. The real key is
+// injected at deploy time by the GitHub Actions workflow
+// (.github/workflows/deploy-pages.yml) from the FIREBASE_API_KEY
+// repository secret. Never commit a real key here.
+//
+// Values for the Firebase project "Hybrid Sanity Check"
 // (projectId: hybrid-sanity-check), created 2026-11-29 for the
 // #BuildHybridAI 2026 entry. A web app's Firebase config values are
 // public identifiers, not secret keys — they are meant to ship in
@@ -8,7 +13,7 @@
 // for the AI Logic API on this project) and the project's quotas.
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyAuKRU1nLv8MvojlQFRmnslmkexUs-tSlM",
+  apiKey: "__FIREBASE_API_KEY__",
   authDomain: "hybrid-sanity-check.firebaseapp.com",
   projectId: "hybrid-sanity-check",
   storageBucket: "hybrid-sanity-check.firebasestorage.app",
